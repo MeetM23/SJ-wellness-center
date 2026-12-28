@@ -164,7 +164,11 @@ export const TransformationShowcase: React.FC = () => {
 
       {/* DESKTOP LAYER: Continuous CSS Marquee (Pause on hover, single unified track) */}
       <div className="hidden md:block marquee-wrapper w-full overflow-hidden select-none py-2">
-        <div className="marquee-track flex w-max animate-marquee pl-4 sm:pl-6 lg:pl-8">
+        <div
+          className="marquee-track flex w-max animate-marquee pl-4 sm:pl-6 lg:pl-8"
+          // Scale with card count so scroll speed stays constant as results are added
+          style={{ animationDuration: `${transformations.length * 9}s` }}
+        >
           {duplicatedItems.map((item, idx) =>
             renderCard(item, `desktop-${idx}`, false)
           )}
@@ -186,6 +190,12 @@ export const TransformationShowcase: React.FC = () => {
           )}
         </div>
       </div>
+
+      <p className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 mt-6 text-xs text-charcoal-muted relative z-10">
+        {isGujarati
+          ? "*દરેક વ્યક્તિના પરિણામો અલગ હોઈ શકે છે."
+          : "*Results are not typical and vary from person to person."}
+      </p>
     </section>
   );
 };
